@@ -1,0 +1,17 @@
+server:
+  port: 8085
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+logging:
+  level:
+    root: info
+    xyz:
+      catuns:
+        edupulse:
+          auth: debug

@@ -1,0 +1,27 @@
+app:
+  open-api:
+    description: @project.description@
+    title: @project.name@
+    version: @project.version@
+spring:
+  application:
+    name: auth-service
+  datasource:
+    password: ${DATABASE_PASSWORD:password}
+    url: jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:auth_service}
+    username: ${DATABASE_USER:default}
+  profiles:
+    active: dev
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+jwt:
+  secret: ${JWT_SECRET}
+  issuer: ${spring.application.name}
+  security:
+    public-paths: /swagger-ui/**, /v3/api-docs/**, /actuator/health/**, /error/**, /api/auth/**
