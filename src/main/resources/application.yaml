@@ -6,6 +6,10 @@ app:
 spring:
   application:
     name: auth-service
+  autoconfigure:
+    # Otherwise Actuator's security chain replaces the jwt starter's, and login answers 401.
+    # Fix planned for jwt starter 2.0.2: github.com/catuns-spring-boot/spring-boot-jwt/issues/24
+    exclude: org.springframework.boot.actuate.autoconfigure.security.servlet.ManagementWebSecurityAutoConfiguration
   datasource:
     password: ${DATABASE_PASSWORD:password}
     url: jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:auth_service}
